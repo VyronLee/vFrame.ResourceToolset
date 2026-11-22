@@ -1,5 +1,12 @@
 {
   "dependencies": {
+    "com.sirenix.odin.inspector": {
+      "version": "https://gitea.kokuro-studio.com/Thirds/OdinInspector.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "a7e91c5bac6a01a34e435bd4ab746bcbfcf5ba03"
+    },
     "com.unity.ai.navigation": {
       "version": "1.1.6",
       "depth": 0,
