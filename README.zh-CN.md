@@ -44,20 +44,20 @@
 ## 快速开始
 
 1. 先确认工程中已经导入 Odin Inspector。
-2. 安装包后，打开 `Tools > vFrame > Resource Toolset > Settings`。
+2. 安装包后，打开 `vFrame > Resource Toolset > Settings`。
 3. 在设置窗口中创建总配置资源。
 4. 按需创建以下配置资源：
    - `AnimationOptimizationConfig`
    - `BuiltinAssetConfig`
    - `AssetImportConfig`
 5. 点击 `Save()` 保存配置。
-6. 回到 `Assets/vFrame/Resource Toolset/...` 或 `Tools/vFrame/Resource Toolset/...` 菜单执行具体工具。
+6. 回到 `Assets/vFrame/Resource Toolset/...` 或 `vFrame/Resource Toolset/...` 菜单执行具体工具。
 
 ## 工具列表
 
 ### 设置窗口
 
-- 菜单：`Tools/vFrame/Resource Toolset/Settings`
+- 菜单：`vFrame/Resource Toolset/Settings`
 - 窗口类：`ResourceToolsetSettingWindow`
 - 配置聚合类：`ResourceToolsetSettingConfig`
 
@@ -171,7 +171,7 @@ InformationDumpUtils.PrintAssetSerializedData(obj);
 
 ### Asset ID Mapper
 
-- 菜单：`Tools/vFrame/Resource Toolset/Asset ID Mapper`
+- 菜单：`vFrame/Resource Toolset/Asset ID Mapper`
 - 窗口类：`AssetIdsMapperWindow`
 - 导出工具：`AssetIdsMapperUtils.Export(...)`
 
@@ -179,7 +179,7 @@ InformationDumpUtils.PrintAssetSerializedData(obj);
 
 ### Asset Importer
 
-- 菜单：`Tools/vFrame/Resource Toolset/Asset Importer`
+- 菜单：`vFrame/Resource Toolset/Asset Importer`
 - 右键快捷入口：`Assets/vFrame/Resource Toolset/Reimport`
 - 窗口类：`AssetImporterWindow`
 - 扩展基类：`AssetImporterRuleBase<T>`
@@ -203,7 +203,7 @@ public class CustomTextureImporterRule : AssetImporterRuleBase<TextureImporter>
 
 ### Asset Migrator
 
-- 菜单：`Tools/vFrame/Resource Toolset/Asset Migrator`
+- 菜单：`vFrame/Resource Toolset/Asset Migrator`
 - 窗口类：`AssetMigratorWindow`
 - 底层工具：`AssetMigrationUtils`
 
@@ -226,7 +226,7 @@ AssetMigrationUtils.ReplaceAsset(targetsToProcess, assetPathToReplace, assetPath
 
 ### 场景 1：导入 FBX 时自动替换默认材质
 
-1. 打开 `Tools/vFrame/Resource Toolset/Settings`
+1. 打开 `vFrame/Resource Toolset/Settings`
 2. 创建或编辑 `BuiltinAssetConfig`
 3. 设置 `FBXInternalMaterialReplacement`
 4. 勾选 `AutoReplaceFBXInternalMaterialOnImport`
@@ -240,7 +240,7 @@ AssetMigrationUtils.ReplaceAsset(targetsToProcess, assetPathToReplace, assetPath
 
 ### 场景 3：建立资源导入规则
 
-1. 打开 `Tools/vFrame/Resource Toolset/Asset Importer`
+1. 打开 `vFrame/Resource Toolset/Asset Importer`
 2. 点击 `Create Importer Rule`
 3. 选择自定义规则类型
 4. 配置过滤条件与规则参数
@@ -249,7 +249,7 @@ AssetMigrationUtils.ReplaceAsset(targetsToProcess, assetPathToReplace, assetPath
 
 ### 场景 4：分析依赖并替换资源引用
 
-1. 打开 `Tools/vFrame/Resource Toolset/Asset Migrator`
+1. 打开 `vFrame/Resource Toolset/Asset Migrator`
 2. 拖入目标资源
 3. 点击 `Filter Process Targets()`
 4. 点击 `RefreshDependencies()`

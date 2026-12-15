@@ -11,7 +11,7 @@ namespace vFrame.ResourceToolset.Editor.Windows.Settings
 {
     internal class ResourceToolsetSettingWindow : ResourceToolsetWindow
     {
-        [MenuItem(ToolsetConst.ToolsMenuDir + "Settings")]
+        [MenuItem(ToolsetConst.MenuDir + "Settings", false, ToolsetConst.MenuPriority + 30)]
         private static void OpenSettingWindow() {
             var window = GetWindow<ResourceToolsetSettingWindow>();
             window.titleContent = new GUIContent("Toolset Settings");

@@ -12,7 +12,7 @@ namespace vFrame.ResourceToolset.Editor.Windows.IdMapper
 {
     public class AssetIdsMapperWindow : OdinEditorWindow
     {
-        [MenuItem(ToolsetConst.ToolsMenuDir + "Asset ID Mapper")]
+        [MenuItem(ToolsetConst.MenuDir + "Asset ID Mapper", false, ToolsetConst.MenuPriority + 10)]
         private static void OpenSettingWindow() {
             var window = GetWindow<AssetIdsMapperWindow>();
             window.titleContent = new GUIContent("Asset ID Mapper");

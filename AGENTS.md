@@ -33,7 +33,7 @@ Provides Odin-based editor windows and asset menu tools for:
 
 ## Tool Catalog
 
-**Tools menu** (`Tools/vFrame/Resource Toolset/`):
+**Window commands** (`vFrame/Resource Toolset/`):
 - `Settings` — Main config window (`ResourceToolsetSettingWindow`) creates `AnimationOptimizationConfig`, `BuiltinAssetConfig`, `AssetImportConfig`
 - `Asset ID Mapper` — Export stable ID-to-path mappings for Texture, Sprite, Material, GameObject, AudioClip, AnimationClip, Shader
 - `Asset Importer` — Extensible import rules with hash-based caching; inherit from `AssetImporterRuleBase<T>`

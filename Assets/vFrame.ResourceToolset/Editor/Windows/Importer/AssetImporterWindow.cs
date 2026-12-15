@@ -15,7 +15,7 @@ namespace vFrame.ResourceToolset.Editor.Windows.Importer
 {
     internal class AssetImporterWindow : ResourceToolsetWindow
     {
-        [MenuItem(ToolsetConst.ToolsMenuDir + "Asset Importer")]
+        [MenuItem(ToolsetConst.MenuDir + "Asset Importer", false, ToolsetConst.MenuPriority)]
         private static void OpenSettingWindow() {
             var window = GetWindow<AssetImporterWindow>();
             window.titleContent = new GUIContent("Asset Importer");

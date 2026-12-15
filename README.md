@@ -45,20 +45,20 @@ If you want to track a branch or a commit instead of a tagged version, replace `
 
 1. Make sure Odin Inspector is already installed in your Unity project.
 2. Install the package.
-3. Open `Tools > vFrame > Resource Toolset > Settings`.
+3. Open `vFrame > Resource Toolset > Settings`.
 4. Create the main settings asset in the settings window.
 5. Create the config assets you need:
    - `AnimationOptimizationConfig`
    - `BuiltinAssetConfig`
    - `AssetImportConfig`
 6. Click `Save()`.
-7. Use the tools from `Assets/vFrame/Resource Toolset/...` or `Tools/vFrame/Resource Toolset/...`.
+7. Use the tools from `Assets/vFrame/Resource Toolset/...` or `vFrame/Resource Toolset/...`.
 
 ## Tools
 
 ### Settings Window
 
-- Menu: `Tools/vFrame/Resource Toolset/Settings`
+- Menu: `vFrame/Resource Toolset/Settings`
 - Window class: `ResourceToolsetSettingWindow`
 - Root config class: `ResourceToolsetSettingConfig`
 
@@ -172,7 +172,7 @@ InformationDumpUtils.PrintAssetSerializedData(obj);
 
 ### Asset ID Mapper
 
-- Menu: `Tools/vFrame/Resource Toolset/Asset ID Mapper`
+- Menu: `vFrame/Resource Toolset/Asset ID Mapper`
 - Window class: `AssetIdsMapperWindow`
 - Export helper: `AssetIdsMapperUtils.Export(...)`
 
@@ -180,7 +180,7 @@ The window can create mapping groups for `Texture`, `Sprite`, `Material`, `GameO
 
 ### Asset Importer
 
-- Menu: `Tools/vFrame/Resource Toolset/Asset Importer`
+- Menu: `vFrame/Resource Toolset/Asset Importer`
 - Asset context shortcut: `Assets/vFrame/Resource Toolset/Reimport`
 - Window class: `AssetImporterWindow`
 - Extension base class: `AssetImporterRuleBase<T>`
@@ -204,7 +204,7 @@ The importer stores asset hashes and rule hashes based on `AssetImportConfig` so
 
 ### Asset Migrator
 
-- Menu: `Tools/vFrame/Resource Toolset/Asset Migrator`
+- Menu: `vFrame/Resource Toolset/Asset Migrator`
 - Window class: `AssetMigratorWindow`
 - Core utility class: `AssetMigrationUtils`
 
@@ -227,7 +227,7 @@ AssetMigrationUtils.ReplaceAsset(targetsToProcess, assetPathToReplace, assetPath
 
 ### Scenario 1: Automatically replace FBX default materials on import
 
-1. Open `Tools/vFrame/Resource Toolset/Settings`
+1. Open `vFrame/Resource Toolset/Settings`
 2. Create or edit `BuiltinAssetConfig`
 3. Assign `FBXInternalMaterialReplacement`
 4. Enable `AutoReplaceFBXInternalMaterialOnImport`
@@ -241,7 +241,7 @@ AssetMigrationUtils.ReplaceAsset(targetsToProcess, assetPathToReplace, assetPath
 
 ### Scenario 3: Build reusable asset import rules
 
-1. Open `Tools/vFrame/Resource Toolset/Asset Importer`
+1. Open `vFrame/Resource Toolset/Asset Importer`
 2. Click `Create Importer Rule`
 3. Choose your custom rule type
 4. Configure filters and rule fields
@@ -250,7 +250,7 @@ AssetMigrationUtils.ReplaceAsset(targetsToProcess, assetPathToReplace, assetPath
 
 ### Scenario 4: Analyze and replace dependency assets
 
-1. Open `Tools/vFrame/Resource Toolset/Asset Migrator`
+1. Open `vFrame/Resource Toolset/Asset Migrator`
 2. Drag target assets into the window
 3. Run `FilterProcessTargets()`
 4. Run `RefreshDependencies()`

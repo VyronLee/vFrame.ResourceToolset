@@ -16,7 +16,7 @@ namespace vFrame.ResourceToolset.Editor.Windows.Migrate
 {
     public class AssetMigratorWindow : ResourceToolsetWindow
     {
-        [MenuItem(ToolsetConst.ToolsMenuDir + "Asset Migrator")]
+        [MenuItem(ToolsetConst.MenuDir + "Asset Migrator", false, ToolsetConst.MenuPriority + 20)]
         private static void OpenAssetMigratorWindow() {
             var window = GetWindow<AssetMigratorWindow>();
             window.titleContent = new GUIContent("Asset Migrator");
