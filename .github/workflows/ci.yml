@@ -13,27 +13,52 @@ permissions:
 
 jobs:
   editmode-tests:
-    # OdinInspector is a private Gitea UPM dependency. Keep the workflow green
-    # until its read-only credentials are configured for this repository.
-    if: ${{ vars.ODIN_CI_ENABLED == 'true' }}
+    # GitHub does not provide repository secrets to fork pull requests.
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Authorize private OdinInspector package
+      - name: Fetch locked Odin Inspector package before starting Unity
         env:
           ODIN_GIT_USERNAME: ${{ secrets.ODIN_GIT_USERNAME }}
           ODIN_GIT_TOKEN: ${{ secrets.ODIN_GIT_TOKEN }}
+        shell: bash
         run: |
-          git config --global \
-            url."https://${ODIN_GIT_USERNAME}:${ODIN_GIT_TOKEN}@gitea.kokuro-studio.com/".insteadOf \
-            "https://gitea.kokuro-studio.com/"
+          if [[ -z "$ODIN_GIT_USERNAME" || -z "$ODIN_GIT_TOKEN" ]]; then
+            echo '::error::Configure the read-only ODIN_GIT_USERNAME and ODIN_GIT_TOKEN Actions secrets.'
+            exit 1
+          fi
+
+          package=com.sirenix.odin.inspector
+          repo=https://gitea.kokuro-studio.com/Thirds/OdinInspector.git
+          revision=$(jq -er --arg package "$package" --arg repo "$repo" \
+            '.dependencies[$package] | select(.source == "git" and .version == $repo)
+             | .hash | strings | select(test("^[0-9a-f]{40}$"))' Packages/packages-lock.json)
+
+          temp=$(mktemp -d)
+          trap 'rm -rf "$temp"' EXIT
+          askpass="$temp/askpass"
+          printf '%s\n' '#!/bin/sh' 'case "$1" in' \
+            '  Username*) printf "%s\n" "$ODIN_GIT_USERNAME" ;;' \
+            '  Password*) printf "%s\n" "$ODIN_GIT_TOKEN" ;;' \
+            '  *) exit 1 ;;' 'esac' > "$askpass"
+          chmod 700 "$askpass"
+
+          # The host Git config is not available inside GameCI's container.
+          # Materialize Odin as an embedded UPM package without credentials or Git metadata.
+          export GIT_TERMINAL_PROMPT=0 GIT_ASKPASS="$askpass" LC_ALL=C
+          git -c credential.helper= clone --no-checkout "$repo" "$temp/odin"
+          git -C "$temp/odin" checkout --detach "$revision"
+          jq -e --arg package "$package" '.name == $package' "$temp/odin/package.json" > /dev/null
+          rm -rf "$temp/odin/.git"
+          mv "$temp/odin" "Packages/$package"
       - uses: game-ci/unity-test-runner@v4.3.1
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
-          unityVersion: 2019.4.40f1
+          unityVersion: auto
           testMode: EditMode
           artifactsPath: artifacts/editmode
       - if: always()
